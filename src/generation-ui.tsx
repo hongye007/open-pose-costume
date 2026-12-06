@@ -278,7 +278,7 @@ export function ImageSettings({
                 />
                 <img
                   className="image-service-logo atomflow"
-                  src={`${import.meta.env.BASE_URL}brand/atomflow-logo.png`}
+                  src={`${import.meta.env.BASE_URL}brand/atomflow-logo.webp`}
                   alt=""
                 />
                 <span className="image-service-copy">

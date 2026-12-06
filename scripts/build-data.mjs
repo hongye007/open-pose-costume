@@ -168,9 +168,28 @@ export async function normalize(pose, costume, chinese, portraits = [], animeCos
   };
 }
 
+export function buildPreviewCatalog(catalog, perKind = 12) {
+  const counts = { pose: 0, costume: 0, character: 0 };
+  const previewItems = [];
+  for (const item of catalog.items) {
+    if (item.extended) continue;
+    if (!(item.kind in counts) || counts[item.kind] >= perKind) continue;
+    counts[item.kind] += 1;
+    previewItems.push(item);
+    if (counts.pose >= perKind && counts.costume >= perKind && counts.character >= perKind) break;
+  }
+  return { items: previewItems, stats: catalog.stats };
+}
+
 export async function saveCatalog(catalog) {
   await mkdir(new URL('public/data/', root), { recursive: true });
-  await writeFile(new URL('public/data/catalog.json', root), JSON.stringify(catalog));
+  await Promise.all([
+    writeFile(new URL('public/data/catalog.json', root), JSON.stringify(catalog)),
+    writeFile(
+      new URL('public/data/catalog-preview.json', root),
+      JSON.stringify(buildPreviewCatalog(catalog)),
+    ),
+  ]);
   console.log(JSON.stringify(catalog.stats, null, 2));
 }
 

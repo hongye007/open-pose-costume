@@ -12,10 +12,12 @@
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://ai-pose-gallery.pages.dev" />
-    <link rel="preconnect" href="https://ai-costume-gallery.pages.dev" />
-    <link rel="preconnect" href="https://ai-costume-anime-gallery.pages.dev" />
-    <link rel="preconnect" href="https://ai-portrait-gallery.pages.dev" />
+    <link rel="preload" as="fetch" crossorigin href="%BASE_URL%data/catalog-preview.json" />
+    <link rel="preload" as="image" href="%BASE_URL%images/hero/result-thumb.webp" fetchpriority="high" />
+    <link rel="dns-prefetch" href="https://ai-pose-gallery.pages.dev" />
+    <link rel="dns-prefetch" href="https://ai-costume-gallery.pages.dev" />
+    <link rel="dns-prefetch" href="https://ai-costume-anime-gallery.pages.dev" />
+    <link rel="dns-prefetch" href="https://ai-portrait-gallery.pages.dev" />
     <link rel="canonical" href="https://omilic.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://omilic.com/" />

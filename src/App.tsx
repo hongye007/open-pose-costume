@@ -172,19 +172,55 @@ export default function App() {
 
   useEffect(() => {
     const controller = new AbortController();
+    const base = import.meta.env.BASE_URL;
     setFailed(false);
-    fetch(`${import.meta.env.BASE_URL}data/catalog.json`, { signal: controller.signal })
-      .then((res) => {
+
+    const loadJson = (path: string) =>
+      fetch(`${base}${path}`, { signal: controller.signal }).then((res) => {
         if (!res.ok) throw Error(`HTTP ${res.status}`);
         return res.json() as Promise<Catalog>;
-      })
-      .then((data) => {
-        if (!data.items?.length || !data.stats) throw Error('Invalid reference catalog');
-        setCatalog(resolveCustomAssets(data));
-      })
-      .catch((error) => {
-        if (error.name !== 'AbortError') setFailed(true);
       });
+
+    const loadFull = () =>
+      loadJson('data/catalog.json')
+        .then((data) => {
+          if (!data.items?.length || !data.stats) throw Error('Invalid reference catalog');
+          setCatalog(resolveCustomAssets(data));
+        })
+        .catch((error) => {
+          if (error.name !== 'AbortError') setFailed(true);
+        });
+
+    const canUsePreview =
+      !initialParams.get('item') &&
+      !initialParams.get('q') &&
+      !initialParams.get('category') &&
+      !initialParams.get('hair') &&
+      !initialParams.get('collection') &&
+      !initialParams.get('tag') &&
+      !initialParams.get('style') &&
+      !initialParams.get('country') &&
+      initialParams.get('extended') !== '1' &&
+      (!initialParams.get('sort') || initialParams.get('sort') === 'curated') &&
+      (!viewParam || ['all', 'pose', 'costume', 'character'].includes(viewParam));
+
+    if (canUsePreview) {
+      loadJson('data/catalog-preview.json')
+        .then((data) => {
+          if (data.items?.length && data.stats) {
+            setCatalog(resolveCustomAssets(data));
+          }
+        })
+        .catch(() => {
+          /* Full catalog request handles errors and recovery. */
+        })
+        .finally(() => {
+          if (!controller.signal.aborted) void loadFull();
+        });
+    } else {
+      void loadFull();
+    }
+
     return () => controller.abort();
   }, [reload]);
   useEffect(() => {
@@ -829,7 +865,7 @@ export default function App() {
         >
           <span className="brand-mark">
             <img
-              src={`${import.meta.env.BASE_URL}brand/logo-mark.png`}
+              src={`${import.meta.env.BASE_URL}brand/logo-mark.webp`}
               alt=""
               width={44}
               height={44}
@@ -1007,7 +1043,7 @@ export default function App() {
             }}
             aria-label={t.projectHome}
           >
-            <img src={`${import.meta.env.BASE_URL}brand/logo-mark.png`} alt="" />
+            <img src={`${import.meta.env.BASE_URL}brand/logo-mark.webp`} alt="" />
             <strong>open-pose-costume</strong>
           </button>
           <div className="header-actions">

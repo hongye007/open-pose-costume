@@ -31,6 +31,7 @@ export function HeroStudy({ lang }: { lang: Lang }) {
   const t = labels[lang];
   const [selected, setSelected] = useState<ImageKind | null>(null);
   const source = (kind: ImageKind) => `${import.meta.env.BASE_URL}images/hero/${kind}.webp`;
+  const thumb = (kind: ImageKind) => `${import.meta.env.BASE_URL}images/hero/${kind}-thumb.webp`;
   return (
     <section className="hero-study" aria-label={t.title}>
       <div className="hero-study-heading">
@@ -52,7 +53,7 @@ export function HeroStudy({ lang }: { lang: Lang }) {
                 onClick={() => setSelected(kind)}
                 aria-label={`${t.open}: ${t[kind]}`}
               >
-                <img src={source(kind)} alt={t[kind]} width={60} height={72} />
+                <img src={thumb(kind)} alt={t[kind]} width={60} height={72} decoding="async" />
                 <span>
                   {t[kind]}
                   <small>{kind.toUpperCase()}</small>
@@ -71,11 +72,12 @@ export function HeroStudy({ lang }: { lang: Lang }) {
           aria-label={`${t.open}: ${t.result}`}
         >
           <img
-            src={source('result')}
+            src={thumb('result')}
             alt={t.result}
-            width={1024}
-            height={1536}
+            width={640}
+            height={960}
             fetchPriority="high"
+            decoding="async"
           />
           <span>
             <span>
