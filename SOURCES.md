@@ -56,9 +56,9 @@ The second statement is worded as a request to avoid redistributing or republish
 
 人物库原站标注 CC0 1.0，允许商用、编辑和参考，署名自愿且无保证；同时要求不冒充真实人物、不用于违背公序良俗的用途，并以“请求”方式表达希望避免图片数据再分发、转载。此处保留两处表述。上文关于公开归档的额外授权仅针对姿势与服饰，不适用于新增人物来源。
 
-Only portrait metadata and locally authored Chinese/English labels are stored. Portrait images remain at their original URLs and are excluded from the pose/costume archive download command. During reference generation, the browser retrieves the selected original and uploads it with the pose and costume to the user's configured image service. This project does not execute the source site's scripts or analytics.
+For the original AI Portrait Gallery catalog, only portrait metadata and locally authored Chinese/English labels are stored. Portrait images remain at their original URLs and are excluded from the pose/costume archive download command. During reference generation, the browser retrieves the selected original and uploads it with the pose and costume to the user's configured image service. This project does not execute the source site's scripts or analytics.
 
-项目仅保存人物元数据和本地编写的中英文标签，缩略图与原图均使用原站链接，不纳入图片归档下载命令。参考生成时，浏览器读取所选人物原图，与姿势、服饰一同发送至用户配置的生图服务；本项目不执行来源站的脚本或统计代码。
+对于原 AI Portrait Gallery 目录，项目仅保存人物元数据和本地编写的中英文标签，缩略图与原图均使用原站链接，不纳入图片归档下载命令。参考生成时，浏览器读取所选人物原图，与姿势、服饰一同发送至用户配置的生图服务；本项目不执行来源站的脚本或统计代码。
 
 ## Pose depth maps / 姿势深度图
 
@@ -91,3 +91,10 @@ As of November 2, 2026, the custom collection contains 42 outfits, 24 five-view 
 Custom metadata and shipped assets are stored separately from upstream snapshots and archives. The first collection contains 30 anime outfits and one extracted moon-pattern outfit, reconstructed or extracted from maintainer-supplied references using Atomflow `gpt-image-2`. This is AI reconstruction, not recovery of original details. Per-item provenance records the batch, model and original-image hash. Images are separate from the MIT code license. Existing upstream image URLs remain unchanged. See [custom extension instructions](data/custom/README.md).
 
 Custom assets require separate permission: learning and personal use are free, but commercial use is prohibited. Without prior written permission, distribution, redistribution, republication, packaging, download provision or resale is prohibited, including edited or generated derivatives. Contact the maintainer before using them in another project, website, model or dataset.
+
+
+## AI Model Database / AI 模特数据库
+
+The live [character library](https://omilic.com/?view=character) uses the 2026-12-20 snapshot of [AI Model Database](https://ai-model-database.pages.dev/). Its 5,096 entries replace 1,499 matching portrait IDs and add 3,597 new ones. The [source terms](https://ai-model-database.pages.dev/#terms) apply separately from the project code license and the original portrait gallery's CC0 notice.
+
+线上人物库使用 [AI 模特数据库](https://ai-model-database.pages.dev/) 的 2026-12-20 快照。5,096 条记录中有 1,499 条沿用旧人物编号，新增 3,597 条。素材适用[原站条款](https://ai-model-database.pages.dev/#terms)，不适用本项目的代码许可证或原人物库的 CC0 声明。

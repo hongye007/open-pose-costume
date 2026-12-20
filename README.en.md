@@ -18,16 +18,16 @@ A bilingual reference workspace for character design, drawing practice and AI cr
 
 | Poses | Outfits | Characters | Total images |
 | :---: | :---: | :---: | :---: |
-| **343 groups** · 1,714 views | **2,821 outfits** | **1,539 images** | **6,074 images** |
+| **343 groups** · 1,714 views | **2,821 outfits** | **5,136 images** | **9,671 images** |
 
-<sub>Current <code>public/data/catalog.json</code> statistics; preview duplicates are excluded</sub>
+<sub>Live catalog with 5,096 R2 characters and 40 custom characters, excluding thumbnails</sub>
 
 </div>
 
 ## Highlights
 
 - **Three reference libraries, one workflow**: find poses, outfits and characters, combine them, and generate a finished character image.
-- **Fast, structured discovery**: bilingual search, visible codes, categories, sources, gender, visual style, country/region and hair-length filters.
+- **Fast, structured discovery**: bilingual search, visible codes, categories, sources, gender, visual style, country/region and hairstyle filters.
 - **Multiple views and depth guidance**: poses can include front, top, low, side and three-quarter views; selected custom poses include AI-inferred relative depth maps.
 - **Photographic and anime outfits**: 1,471 photographic and 1,350 anime outfits, filterable by source and style.
 - **Two generation options**: free OpenWego generation or high-quality Atomflow generation; customize the OpenAI-compatible URL, key and model.
@@ -36,10 +36,11 @@ A bilingual reference workspace for character design, drawing practice and AI cr
 
 ## What's New
 
+- The [character library](https://omilic.com/?lang=en&view=character) adds 3,597 characters from AI Model Database and preserves saved IDs. Cards load thumbnails on demand. Opening, downloading or using a reference in generation fetches its original.
 - Added **free OpenWego generation** with `open-image-v2`: no top-up required, genuinely free and unlimited; an OpenWego API key is required.
 - Updated the Atomflow default to `gpt-image-2.6-sunburst`, while keeping editable service URL, API key and model fields for compatible providers.
 - Improved the mobile experience with tighter service settings, reference selection and result previews on small screens.
-- Added 16 photo-extracted outfits, including two menswear looks, plus one frontal male character reference; the library now contains **343 pose groups, 2,821 outfits and 1,539 character references**.
+- Added 16 photo-extracted outfits, including two menswear looks, plus one frontal male character reference.
 - HTTP 400 generation errors now include safety-review guidance: change the reference, revise the prompt, or switch to the lower-review OpenWego option.
 
 ## How It Works

@@ -1,0 +1,10 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "open-pose-costume-models",
+  "main": "models.mjs",
+  "compatibility_date": "2026-11-02",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "omilic.com/models/*", "zone_name": "omilic.com" }],
+  "r2_buckets": [{ "binding": "MODELS", "bucket_name": "open-pose-costume-models" }]
+}

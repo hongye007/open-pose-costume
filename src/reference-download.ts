@@ -1,6 +1,6 @@
 import { zipSync } from 'fflate';
 import type { ImageReference } from './generation';
-import { isCustomAsset } from './custom-assets';
+import { isLocalReferenceAsset } from './custom-assets';
 
 /** Export the references submitted for this result, including persisted uploads. */
 export async function referenceArchive(
@@ -15,7 +15,7 @@ export async function referenceArchive(
     else {
       const url = new URL(reference.variant.original);
       if (
-        (url.protocol !== 'https:' && !isCustomAsset(url.href, reference.kind)) ||
+        (url.protocol !== 'https:' && !isLocalReferenceAsset(url.href, reference.kind)) ||
         url.username ||
         url.password
       )

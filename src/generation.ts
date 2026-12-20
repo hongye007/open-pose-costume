@@ -1,7 +1,7 @@
 import { readImageResponse } from './image-diagnostics';
 import type { Kind, Lang, Reference, Variant } from './types';
 import { isDepthVariant, poseDepthOrigin } from './pose-depth';
-import { isCustomAsset } from './custom-assets';
+import { isLocalReferenceAsset } from './custom-assets';
 import { imageRequestEndpoint } from './image-transport';
 import { generateWithJobApi } from './image-job-transport';
 
@@ -395,7 +395,7 @@ export async function generateReferenceImage(
       if (
         url.username ||
         url.password ||
-        (!allowedOrigins.includes(url.origin) && !isCustomAsset(url.href, reference.kind))
+        (!allowedOrigins.includes(url.origin) && !isLocalReferenceAsset(url.href, reference.kind))
       )
         throw new ImageGenerationError('referenceFailed');
       return url.href;

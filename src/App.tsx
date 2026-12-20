@@ -1,3 +1,4 @@
+import { loadModels, mergeModels } from './model-library';
 import { downloadFilename } from './download-filename';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -182,10 +183,20 @@ export default function App() {
       });
 
     const loadFull = () =>
-      loadJson('data/catalog.json')
-        .then((data) => {
+      Promise.all([loadJson('data/catalog.json'), loadModels(controller.signal)])
+        .then(([data, models]) => {
+          if (controller.signal.aborted) return;
           if (!data.items?.length || !data.stats) throw Error('Invalid reference catalog');
-          setCatalog(resolveCustomAssets(data));
+          const baseCatalog = resolveCustomAssets(data);
+          if (models) {
+            try {
+              setCatalog(mergeModels(baseCatalog, models));
+              return;
+            } catch {
+              // The shipped catalog remains usable if the remote snapshot is malformed.
+            }
+          }
+          setCatalog(baseCatalog);
         })
         .catch((error) => {
           if (error.name !== 'AbortError') setFailed(true);
@@ -1221,15 +1232,19 @@ export default function App() {
                       onChange={setHair}
                       options={[
                         { value: 'all', label: t.allHair },
-                        ...(['short', 'medium', 'medium-long', 'long'] as const).map((key) => {
-                          const count = filterReferences(byView, { ...filters, hair: key }).length;
-                          return {
-                            value: key,
-                            label: t.hairLengths[key],
-                            count,
-                            disabled: !count && hair !== key,
-                          };
-                        }),
+                        ...(Object.keys(t.hairLengths) as (keyof typeof t.hairLengths)[])
+                          .filter(
+                            (key) => byView.some((item) => item.portrait?.hair === key) || hair === key,
+                          )
+                          .map((key) => {
+                            const count = filterReferences(byView, { ...filters, hair: key }).length;
+                            return {
+                              value: key,
+                              label: t.hairLengths[key],
+                              count,
+                              disabled: !count && hair !== key,
+                            };
+                          }),
                       ]}
                     />
                   </div>

@@ -1,3 +1,4 @@
+import { isModelOriginal } from './model-library';
 import type { Catalog, Kind } from './types';
 
 export function siteBase(): URL | undefined {
@@ -66,4 +67,19 @@ export function resolveCustomAssets(catalog: Catalog, base = siteBase()): Catalo
           },
     ),
   };
+}
+
+export function isLocalReferenceAsset(value: string, kind?: Kind, base = siteBase()): boolean {
+  if (isCustomAsset(value, kind, base) || isModelOriginal(value, kind)) return true;
+  if (
+    !import.meta.env.DEV ||
+    !base ||
+    base.hostname !== '127.0.0.1' ||
+    (kind && kind !== 'character')
+  )
+    return false;
+  return (
+    value.startsWith(base.href) &&
+    /^__opc-model\/full\/[a-z0-9_-]+\.png$/i.test(value.slice(base.href.length))
+  );
 }

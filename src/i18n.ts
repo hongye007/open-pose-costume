@@ -53,9 +53,16 @@ export const copy = {
     costume: '服装参考',
     character: '人物参考',
     chooseCharacter: '从人物库选择',
-    hairLength: '发长',
-    allHair: '全部发长',
-    hairLengths: { short: '短发', medium: '中发', 'medium-long': '中长发', long: '长发' },
+    hairLength: '发型',
+    allHair: '全部发型',
+    hairLengths: {
+      short: '短发',
+      medium: '中发',
+      'medium-long': '中长发',
+      long: '长发',
+      bob: '波波头',
+      tied: '扎发',
+    },
     characterLibraryNote:
       '可从人物库选择或上传图片。库中选择保存在此浏览器，生成时发送原图至所配置的服务。',
     saved: '我的收藏',
@@ -170,7 +177,7 @@ export const copy = {
     aboutUseTitle: '素材使用规则',
     aboutUse: '素材可免费用于作品制作，包括商业作品、编辑和参考。',
     aboutRestriction:
-      '姿势与服饰的图片数据本身（包括加工后的图片）禁止再分发、转载或转售。人物库标注 CC0，同时请求避免转载与再分发；各类素材以原站具体规则为准。',
+      '姿势与服饰的图片数据本身（包括加工后的图片）禁止再分发、转载或转售。AI Portrait Gallery 标注 CC0，同时请求避免转载与再分发。其他人物来源适用各自的使用条款。',
     aboutRights: '本项目的代码开源许可不适用于图片及素材数据。',
     aboutCaveat:
       '姿势为人偶线稿，服装与人物均为 AI 生成的虚构素材。创作时请自行核对细节及相关权利。',
@@ -237,9 +244,16 @@ export const copy = {
     costume: 'Costume references',
     character: 'Character references',
     chooseCharacter: 'Choose from library',
-    hairLength: 'Hair length',
-    allHair: 'All hair lengths',
-    hairLengths: { short: 'Short', medium: 'Medium', 'medium-long': 'Medium-long', long: 'Long' },
+    hairLength: 'Hairstyle',
+    allHair: 'All hairstyles',
+    hairLengths: {
+      short: 'Short',
+      medium: 'Medium',
+      'medium-long': 'Medium-long',
+      long: 'Long',
+      bob: 'Bob',
+      tied: 'Tied hair',
+    },
     characterLibraryNote:
       'Choose from the library or upload an image. Library selections stay in this browser; originals are sent to your configured service when you generate.',
     saved: 'Saved references',
@@ -358,7 +372,7 @@ export const copy = {
     aboutUse:
       'Images may be used for free when creating works, including commercial works, editing and reference.',
     aboutRestriction:
-      'Pose and costume image data may not be redistributed, republished or resold, including edited versions. The portrait source states CC0 while requesting no republication or redistribution. Refer to each source’s specific terms.',
+      'Pose and costume image data may not be redistributed, republished or resold, including edited versions. AI Portrait Gallery states CC0 and asks users to avoid republication and redistribution. Other character sources have their own terms.',
     aboutRights:
       'This project’s open-source code license does not cover the images or material data.',
     aboutCaveat:
